@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Week5 Translator Options</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #111827;
+      }
+      h1 { margin-bottom: 8px; }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+      input, select, button {
+        font: inherit;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+      }
+      button { width: fit-content; cursor: pointer; background: #111827; color: white; }
+      .help { font-size: 13px; color: #4b5563; line-height: 1.5; }
+      #status { color: #166534; min-height: 18px; }
+    </style>
+  </head>
+  <body>
+    <h1>Week5 Translator Options</h1>
+    <p class="help">Store small synced preferences in <code>chrome.storage.sync</code> and sensitive/local API settings in <code>chrome.storage.local</code>.</p>
+    <div class="card">
+      <div class="row">
+        <label>
+          Default source language
+          <select id="sourceLang">
+            <option value="auto">Auto-detect</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="ar">Arabic</option>
+          </select>
+        </label>
+        <label>
+          Default target language
+          <select id="targetLang">
+            <option value="fr">French</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="ar">Arabic</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>
+          Translator mode
+          <select id="mode">
+            <option value="mock">Mock translate</option>
+            <option value="api">API mode</option>
+          </select>
+        </label>
+        <label>
+          API endpoint
+          <input id="apiEndpoint" placeholder="https://your-api.example/translate" />
+        </label>
+      </div>
+      <label>
+        API key
+        <input id="apiKey" type="password" placeholder="Stored locally; never commit to source control" />
+      </label>
+      <button id="saveBtn">Save options</button>
+      <div id="status"></div>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>
